@@ -2,7 +2,7 @@
 <title>Mecânica APM</title>
 <meta name="claude:search" content="Site institucional da Mecânica APM, oficina mecânica na Bella Torres, em Passo de Torres (SC). Apresenta serviços, valores da oficina, avaliações de clientes, endereço, horário, telefone e botão de WhatsApp. Visual sóbrio em azul-marinho e branco, com layout técnico, adaptado para computador e celular. Também chamado de site de oficina.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Mecânica APM: oficina mecânica na Bella Torres, Passo de Torres, SC. Revisão, freios, suspensão, troca de óleo e diagnóstico.">
+<meta name="description" content="Mecânica APM em Passo de Torres, SC: revisão, manutenção e diagnóstico automotivo com orçamento transparente e atendimento de confiança.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
 <style>
 /* Layout: identidade APM em azul, preto e branco, fotos reais da oficina e contato direto */
@@ -34,7 +34,7 @@ body {
   background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-size: 18px; line-height: 1.72;
   width: 100%; max-width: 100%; overflow-x: hidden; overflow-x: clip;
-  overscroll-behavior-x: none; touch-action: pan-y; -webkit-text-size-adjust: 100%;
+  overscroll-behavior-x: none; touch-action: pan-x pan-y pinch-zoom; -webkit-text-size-adjust: 100%;
 }
 body::before {
   content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
@@ -160,13 +160,12 @@ a { color: inherit; }
 .about-dot { width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%; background: #b8c1c7; cursor: pointer; }
 .about-dot[aria-current="true"] { background: var(--blue); }
 
-/* Atendimento */
-.process-head { max-width: 48rem; }
-.process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-.process-card { min-height: 250px; padding: 2rem; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; }
-.process-number { color: var(--blue); font-family: var(--font-display); font-size: 2.6rem; font-weight: 600; line-height: 1; }
-.process-card h3 { margin-top: 2rem; font-size: 1.35rem; }
-.process-card p { margin-top: .75rem; color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+/* Galeria de serviços */
+.services-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.services-gallery figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft); }
+.services-gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.services-gallery-wrap { position: relative; }
+.services-gallery-next { display: none; }
 
 /* Avaliações */
 .reviews { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 3rem; align-items: start; }
@@ -236,6 +235,7 @@ a { color: inherit; }
   .service-carousel { grid-template-columns: minmax(0, 1fr); }
   .service-viewport { min-height: 460px; }
   .about, .reviews { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .services-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact { grid-template-columns: minmax(0, 1fr); }
   .contact-details { border-left: 0; border-top: 1px solid var(--line); }
@@ -263,6 +263,7 @@ a { color: inherit; }
 @media (max-width: 600px) {
   body { font-size: 16px; padding-top: 84px; }
   .band { padding-block: 3rem; }
+  .service-viewport, .about-viewport { touch-action: pan-y pinch-zoom; }
   .hero-body { min-height: 420px; padding-block: 3.4rem 2rem; }
   .hero-actions .btn, .cta .btn { width: 100%; }
   .header-row { min-height: 84px; }
@@ -272,9 +273,37 @@ a { color: inherit; }
   .fact:nth-child(odd) { border-left: 0; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
   .quotes { grid-template-columns: minmax(0, 1fr); }
-  .process-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .process-card { min-height: 0; padding: 1.4rem; }
-  .process-card h3 { margin-top: 1.25rem; }
+  .services-gallery {
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: .75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .services-gallery figure { width: 82%; justify-self: center; scroll-snap-align: center; scroll-snap-stop: always; }
+  .services-gallery-next {
+    position: absolute;
+    top: 50%;
+    right: .75rem;
+    z-index: 1;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 50%;
+    background: rgba(11, 45, 67, .9);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(5, 15, 40, .25);
+    cursor: pointer;
+  }
   .about-viewport { min-height: 300px; }
   .service-copy { padding: 1.6rem 1.2rem; }
   .service-head p { font-size: 1.08rem; }
@@ -333,7 +362,7 @@ a { color: inherit; }
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Quem Somos</a>
-      <a href="#atendimento">Atendimento</a>
+      <a href="#nossos-servicos">Nossos Serviços</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#contato">Contato</a>
       <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -344,15 +373,15 @@ a { color: inherit; }
 <main id="topo">
   <section class="hero">
     <div class="hero-carousel" aria-hidden="true">
-      <div class="hero-slide is-active"><img src="assets/oficina frente.jpeg" alt="Frente da Mecânica APM com veículos estacionados" fetchpriority="high"></div>
-      <div class="hero-slide"><img src="assets/oficina interior.jpeg" alt="Interior da oficina com veículo no elevador" loading="eager"></div>
-      <div class="hero-slide"><img src="assets/oficina interior 2.jpeg" alt="Interior da oficina com veículos nas áreas de manutenção" loading="eager"></div>
+      <div class="hero-slide is-active"><img src="assets/carrosel1imagem1.jpeg" alt="Frente da Mecânica APM com veículos estacionados" fetchpriority="high"></div>
+      <div class="hero-slide"><img src="assets/carrosel1imagem2.jpeg" alt="Interior da oficina com veículo no elevador" loading="eager"></div>
+      <div class="hero-slide"><img src="assets/carrosel1imagem3.jpeg" alt="Interior da oficina com veículos nas áreas de manutenção" loading="eager"></div>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-body">
-        <h1>Mecânica automotiva com honestidade e organização.</h1>
-        <p class="hero-lead">Revisão, freios, suspensão e diagnóstico em Passo de Torres. Orçamento claro antes do serviço e atendimento respeitoso do início ao fim.</p>
+        <h1>Mecânica APM: qualidade e confiança nos serviços prestados.</h1>
+        <p class="hero-lead">Seu carro em boas mãos: serviços automotivos com transparência, atenção aos detalhes e compromisso com a sua segurança.</p>
         <div class="hero-actions">
           <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
           <a class="btn btn-ghost" href="https://instagram.com/mecanicaapm/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-insta"/></svg>Instagram</a>
@@ -425,9 +454,9 @@ a { color: inherit; }
       </div>
       <div class="about-carousel" role="region" aria-label="Fotos da oficina">
         <div class="about-viewport" aria-live="polite">
-          <figure class="about-slide is-active" aria-hidden="false"><img src="assets/apm-fachada.jpg" alt="Fachada da Mecânica APM" loading="lazy"></figure>
-          <figure class="about-slide" aria-hidden="true"><img src="assets/apm-oficina-elevador.jpg" alt="Veículo em atendimento no elevador da oficina" loading="lazy"></figure>
-          <figure class="about-slide" aria-hidden="true"><img src="assets/imagem3.jpeg" alt="Interior da Mecânica APM com veículos em manutenção" loading="lazy"></figure>
+          <figure class="about-slide is-active" aria-hidden="false"><img src="assets/carrosel2imagem1.jpeg" alt="Frente da Mecânica APM com veículos estacionados" loading="lazy"></figure>
+          <figure class="about-slide" aria-hidden="true"><img src="assets/carrosel2imagem2.jpg" alt="Veículo em atendimento no elevador da oficina" loading="lazy"></figure>
+          <figure class="about-slide" aria-hidden="true"><img src="assets/carrosel2imagem3.jpeg" alt="Interior da Mecânica APM com veículos em manutenção" loading="lazy"></figure>
           <figure class="about-slide" aria-hidden="true"><div class="about-image-placeholder" role="img" aria-label="Espaço reservado para adicionar uma foto">Espaço para adicionar foto 4</div></figure>
           <figure class="about-slide" aria-hidden="true"><div class="about-image-placeholder" role="img" aria-label="Espaço reservado para adicionar uma foto">Espaço para adicionar foto 5</div></figure>
         </div>
@@ -446,29 +475,23 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="band" id="atendimento">
+  <section class="band" id="nossos-servicos">
     <div class="wrap">
-      <div class="section-head process-head">
-        <p class="label">Atendimento transparente</p>
-        <h2>Como funciona o atendimento</h2>
-        <p>Do primeiro contato ao serviço, você sabe o que está acontecendo com o seu veículo.</p>
+      <div class="section-head">
+        <h2>Nossos serviços</h2>
       </div>
-      <div class="process-grid">
-        <article class="process-card">
-          <span class="process-number">01</span>
-          <h3>Entendemos o que o veículo precisa</h3>
-          <p>Conte à equipe o que você percebeu. Vamos entender a situação e avaliar o veículo.</p>
-        </article>
-        <article class="process-card">
-          <span class="process-number">02</span>
-          <h3>Explicamos o serviço e o orçamento</h3>
-          <p>Você recebe uma explicação clara do que precisa ser feito e do orçamento antes do serviço.</p>
-        </article>
-        <article class="process-card">
-          <span class="process-number">03</span>
-          <h3>Cuidamos do seu veículo</h3>
-          <p>Com o serviço combinado, a equipe realiza o atendimento e mantém você informado.</p>
-        </article>
+      <div class="services-gallery-wrap">
+        <div class="services-gallery" role="region" aria-label="Carrossel de fotos dos serviços da Mecânica APM" tabindex="0">
+          <figure><img src="assets/revisão preventiva.jpg" alt="Revisão preventiva em veículo" loading="lazy"></figure>
+          <figure><img src="assets/troca de filtro.jpg" alt="Troca de óleo do motor" loading="lazy"></figure>
+          <figure><img src="assets/freio.jpg" alt="Manutenção do sistema de freios" loading="lazy"></figure>
+          <figure><img src="assets/suspensão.jpg" alt="Componentes da suspensão do veículo" loading="lazy"></figure>
+          <figure><img src="assets/diagnostico.jpg" alt="Diagnóstico eletrônico automotivo" loading="lazy"></figure>
+          <figure><img src="assets/ambreagem.jpg" alt="Conjunto de embreagem" loading="lazy"></figure>
+          <figure><img src="assets/motores.jpg" alt="Motor de veículo em manutenção" loading="lazy"></figure>
+          <figure><img src="assets/mecanica geral.jpg" alt="Serviço de mecânica geral" loading="lazy"></figure>
+        </div>
+        <button class="services-gallery-next" type="button" aria-label="Próxima foto dos serviços"><svg class="icon"><use href="#i-next"/></svg></button>
       </div>
     </div>
   </section>
@@ -546,7 +569,7 @@ a { color: inherit; }
 (function () {
   /* Número de WhatsApp da oficina, só com dígitos e DDI+DDD. Troque quando tiver o número oficial. */
   var WHATSAPP = '554835381219';
-  var MSG = 'Olá! Gostaria de pedir um orçamento na Mecânica APM.';
+  var MSG = 'Oii, vim do site e gostaria de marcar um orçamento';
   var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG);
   var links = document.querySelectorAll('.wa-link');
   for (var i = 0; i < links.length; i++) links[i].setAttribute('href', url);
@@ -672,6 +695,77 @@ a { color: inherit; }
       showAboutSlide(Number(this.getAttribute('data-about-slide')));
     });
   }
+
+  function addTouchSwipe(viewport, onSwipe) {
+    var startX = null;
+    var startY = null;
+    viewport.addEventListener('touchstart', function (event) {
+      if (event.touches.length !== 1) {
+        startX = null;
+        startY = null;
+        return;
+      }
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    viewport.addEventListener('touchend', function (event) {
+      if (startX === null || !event.changedTouches.length) return;
+      var deltaX = event.changedTouches[0].clientX - startX;
+      var deltaY = event.changedTouches[0].clientY - startY;
+      startX = null;
+      startY = null;
+      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+      onSwipe(deltaX < 0 ? 1 : -1);
+    }, { passive: true });
+    viewport.addEventListener('touchcancel', function () {
+      startX = null;
+      startY = null;
+    }, { passive: true });
+  }
+  addTouchSwipe(document.querySelector('.service-viewport'), function (direction) {
+    showServiceSlide(activeServiceSlide + direction);
+  });
+  addTouchSwipe(document.querySelector('.about-viewport'), function (direction) {
+    showAboutSlide(activeAboutSlide + direction);
+  });
+
+  var servicesGallery = document.querySelector('.services-gallery');
+  var servicesGalleryNext = document.querySelector('.services-gallery-next');
+  var servicesGalleryResetting = false;
+  var servicesGalleryScrollTimer = null;
+  function isServicesGalleryAtEnd() {
+    return servicesGallery.scrollLeft + servicesGallery.clientWidth >= servicesGallery.scrollWidth - 2;
+  }
+  function returnServicesGalleryToStart() {
+    if (servicesGalleryResetting || window.innerWidth > 600) return;
+    servicesGalleryResetting = true;
+    servicesGallery.scrollTo({ left: 0, behavior: 'smooth' });
+  }
+  function finishServicesGalleryScroll() {
+    if (servicesGalleryScrollTimer !== null) {
+      window.clearTimeout(servicesGalleryScrollTimer);
+      servicesGalleryScrollTimer = null;
+    }
+    if (window.innerWidth <= 600 && isServicesGalleryAtEnd()) {
+      returnServicesGalleryToStart();
+    } else {
+      servicesGalleryResetting = false;
+    }
+  }
+  servicesGallery.addEventListener('scroll', function () {
+    if (window.innerWidth > 600) return;
+    if (servicesGalleryScrollTimer !== null) window.clearTimeout(servicesGalleryScrollTimer);
+    servicesGalleryScrollTimer = window.setTimeout(finishServicesGalleryScroll, 160);
+  });
+  servicesGallery.addEventListener('scrollend', finishServicesGalleryScroll);
+  servicesGalleryNext.addEventListener('click', function () {
+    if (window.innerWidth > 600) return;
+    if (isServicesGalleryAtEnd()) {
+      returnServicesGalleryToStart();
+    } else {
+      servicesGallery.scrollBy({ left: servicesGallery.clientWidth * .82, behavior: 'smooth' });
+    }
+  });
 
   var btn = document.getElementById('menuBtn');
   var nav = document.getElementById('nav');
