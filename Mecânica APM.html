@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" href="assets/favicon.png"></head><body>
 <title>Mecânica APM</title>
 <meta name="claude:search" content="Site institucional da Mecânica APM, oficina mecânica na Bella Torres, em Passo de Torres (SC). Apresenta serviços, valores da oficina, avaliações de clientes, endereço, horário, telefone e botão de WhatsApp. Visual sóbrio em azul-marinho e branco, com layout técnico, adaptado para computador e celular. Também chamado de site de oficina.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -152,6 +152,7 @@ a { color: inherit; }
 .about-slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s ease; }
 .about-slide.is-active { opacity: 1; visibility: visible; }
 .about-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-image-placeholder { display: grid; width: 100%; height: 100%; place-items: center; padding: 2rem; border: 2px dashed var(--line); background: var(--soft); color: var(--muted); font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; text-align: center; }
 .about-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; }
 .about-control { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .about-control:hover { border-color: var(--blue); color: var(--blue); }
@@ -159,14 +160,13 @@ a { color: inherit; }
 .about-dot { width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%; background: #b8c1c7; cursor: pointer; }
 .about-dot[aria-current="true"] { background: var(--blue); }
 
-/* Equipe */
-.team-head { max-width: 48rem; }
-.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-.team-card { margin: 0; background: var(--surface); border: 1px solid var(--line); }
-.team-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.team-card figcaption { display: grid; gap: .25rem; padding: 1.35rem; }
-.team-card h3 { font-size: 1.35rem; }
-.team-card span { color: var(--muted); font-size: .95rem; }
+/* Atendimento */
+.process-head { max-width: 48rem; }
+.process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.process-card { min-height: 250px; padding: 2rem; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; }
+.process-number { color: var(--blue); font-family: var(--font-display); font-size: 2.6rem; font-weight: 600; line-height: 1; }
+.process-card h3 { margin-top: 2rem; font-size: 1.35rem; }
+.process-card p { margin-top: .75rem; color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
 
 /* Avaliações */
 .reviews { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 3rem; align-items: start; }
@@ -177,11 +177,10 @@ a { color: inherit; }
 .stars { display: flex; gap: 3px; color: #C99A2E; }
 .stars .icon { fill: currentColor; stroke: none; width: 1.15rem; height: 1.15rem; }
 .score-link { color: #fff; font-weight: 600; margin-top: .8rem; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
 .quote { margin: 0; padding: 1.65rem; background: var(--surface); border: 1px solid var(--line); display: grid; gap: .9rem; align-content: start; }
 .quote p { font-family: var(--font-display); font-weight: 500; font-size: 1.18rem; line-height: 1.45; letter-spacing: -.01em; }
 .quote footer { font-family: var(--font-mono); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.quote-example { border-left: 4px solid var(--blue); }
 
 /* Contato */
 .contact { max-width: 1180px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); }
@@ -236,8 +235,8 @@ a { color: inherit; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
   .service-carousel { grid-template-columns: minmax(0, 1fr); }
   .service-viewport { min-height: 460px; }
-  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about, .reviews { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact { grid-template-columns: minmax(0, 1fr); }
   .contact-details { border-left: 0; border-top: 1px solid var(--line); }
 }
@@ -273,11 +272,9 @@ a { color: inherit; }
   .fact:nth-child(odd) { border-left: 0; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
   .quotes { grid-template-columns: minmax(0, 1fr); }
-  .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
-  .team-card img { aspect-ratio: 4 / 5; }
-  .team-card figcaption { padding: .65rem .5rem; }
-  .team-card h3 { font-size: .85rem; }
-  .team-card span { font-size: .68rem; line-height: 1.35; }
+  .process-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .process-card { min-height: 0; padding: 1.4rem; }
+  .process-card h3 { margin-top: 1.25rem; }
   .about-viewport { min-height: 300px; }
   .service-copy { padding: 1.6rem 1.2rem; }
   .service-head p { font-size: 1.08rem; }
@@ -336,7 +333,7 @@ a { color: inherit; }
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#servicos">Serviços</a>
       <a href="#sobre">Quem Somos</a>
-      <a href="#equipe">Equipe</a>
+      <a href="#atendimento">Atendimento</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#contato">Contato</a>
       <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -347,9 +344,9 @@ a { color: inherit; }
 <main id="topo">
   <section class="hero">
     <div class="hero-carousel" aria-hidden="true">
-      <div class="hero-slide is-active"><img src="assets/apm-fachada.jpg" alt="Fachada da Mecânica APM em Bella Torres" fetchpriority="high"></div>
-      <div class="hero-slide"><img src="assets/apm-oficina-elevador.jpg" alt="Veículo em atendimento no elevador da oficina" loading="eager"></div>
-      <div class="hero-slide"><img src="assets/apm-oficina-geral.jpg" alt="Área interna da oficina Mecânica APM" loading="eager"></div>
+      <div class="hero-slide is-active"><img src="assets/oficina frente.jpeg" alt="Frente da Mecânica APM com veículos estacionados" fetchpriority="high"></div>
+      <div class="hero-slide"><img src="assets/oficina interior.jpeg" alt="Interior da oficina com veículo no elevador" loading="eager"></div>
+      <div class="hero-slide"><img src="assets/oficina interior 2.jpeg" alt="Interior da oficina com veículos nas áreas de manutenção" loading="eager"></div>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap">
@@ -378,7 +375,7 @@ a { color: inherit; }
       <div class="fact"><span class="label">Endereço</span><b>R. dos Corais, 916<br>Bella Torres</b></div>
       <div class="fact"><span class="label">Telefone</span><b>(48) 3538-1219</b></div>
       <div class="fact"><span class="label">Atendimento</span><b>Seg a sex<br>08h–12h · 13h30–18h</b></div>
-      <div class="fact"><span class="label">Avaliação</span><b>4,7 no Google<br>108 avaliações</b></div>
+      <div class="fact"><span class="label">Avaliação</span><b>4,7 no Google<br>107 avaliações</b></div>
     </div>
   </section>
 
@@ -388,7 +385,7 @@ a { color: inherit; }
         <div class="service-copy">
           <div class="section-head service-head">
             <h2>Serviços</h2>
-            <p>Realizamos desde revisões periódicas, troca de óleo, freios e suspensão até reparos especializados em motores, injeção eletrônica e sistemas diesel. Contamos com equipamentos modernos e uma equipe qualificada para identificar o problema na raiz, entregando soluções ágeis e com garantia.</p>
+            <p>Realizamos desde revisões periódicas, troca de óleo, freios e suspensão até reparos especializados em motores e sistemas diesel. Contamos com equipamentos modernos e uma equipe qualificada para identificar o problema na raiz, entregando soluções ágeis e com garantia.</p>
           </div>
           <div class="service-controls" role="group" aria-label="Controles do carrossel de serviços">
             <button class="service-control" type="button" data-service-step="-1" aria-label="Serviço anterior"><svg class="icon"><use href="#i-prev"/></svg></button>
@@ -399,21 +396,21 @@ a { color: inherit; }
               <button class="service-dot" type="button" data-service-slide="3" aria-label="Mostrar suspensão e direção" aria-current="false"></button>
               <button class="service-dot" type="button" data-service-slide="4" aria-label="Mostrar diagnóstico eletrônico" aria-current="false"></button>
               <button class="service-dot" type="button" data-service-slide="5" aria-label="Mostrar embreagem e correias" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="6" aria-label="Mostrar sistema de arrefecimento" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="6" aria-label="Mostrar motores" aria-current="false"></button>
               <button class="service-dot" type="button" data-service-slide="7" aria-label="Mostrar mecânica em geral" aria-current="false"></button>
             </div>
             <button class="service-control" type="button" data-service-step="1" aria-label="Próximo serviço"><svg class="icon"><use href="#i-next"/></svg></button>
           </div>
         </div>
         <div class="service-viewport" aria-live="polite">
-          <figure class="service-slide is-active" aria-hidden="false"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Mecânico realizando revisão preventiva" loading="lazy"><figcaption>Revisão preventiva</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Troca de óleo e filtros" loading="lazy"><figcaption>Troca de óleo e filtros</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Inspeção do sistema de freios" loading="lazy"><figcaption>Freios</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Mecânico avaliando suspensão e direção" loading="lazy"><figcaption>Suspensão e direção</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Diagnóstico eletrônico de veículo" loading="lazy"><figcaption>Diagnóstico eletrônico</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Reparo de embreagem e correias" loading="lazy"><figcaption>Embreagem e correias</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Inspeção do sistema de arrefecimento" loading="lazy"><figcaption>Sistema de arrefecimento</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Serviço de mecânica geral" loading="lazy"><figcaption>Mecânica em geral</figcaption></figure>
+          <figure class="service-slide is-active" aria-hidden="false"><img src="assets/revisão preventiva.jpg" alt="Mecânico preenchendo uma lista de revisão preventiva" loading="lazy"><figcaption>Revisão preventiva</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/troca de filtro.jpg" alt="Óleo sendo colocado no motor durante a manutenção" loading="lazy"><figcaption>Troca de óleo e filtros</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/freio.jpg" alt="Disco e pinça do sistema de freios" loading="lazy"><figcaption>Freios</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/suspensão.jpg" alt="Componentes da suspensão e roda do veículo" loading="lazy"><figcaption>Suspensão e direção</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/diagnostico.jpg" alt="Diagnóstico eletrônico feito com equipamento automotivo" loading="lazy"><figcaption>Diagnóstico eletrônico</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/ambreagem.jpg" alt="Componentes do conjunto de embreagem" loading="lazy"><figcaption>Embreagem e correias</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/motores.jpg" alt="Motor de veículo em manutenção" loading="lazy"><figcaption>Motores</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/mecanica geral.jpg" alt="Ferramentas sobre o motor durante um serviço de mecânica geral" loading="lazy"><figcaption>Mecânica em geral</figcaption></figure>
         </div>
       </div>
     </div>
@@ -430,7 +427,9 @@ a { color: inherit; }
         <div class="about-viewport" aria-live="polite">
           <figure class="about-slide is-active" aria-hidden="false"><img src="assets/apm-fachada.jpg" alt="Fachada da Mecânica APM" loading="lazy"></figure>
           <figure class="about-slide" aria-hidden="true"><img src="assets/apm-oficina-elevador.jpg" alt="Veículo em atendimento no elevador da oficina" loading="lazy"></figure>
-          <figure class="about-slide" aria-hidden="true"><img src="assets/apm-oficina-geral.jpg" alt="Área interna da Mecânica APM" loading="lazy"></figure>
+          <figure class="about-slide" aria-hidden="true"><img src="assets/imagem3.jpeg" alt="Interior da Mecânica APM com veículos em manutenção" loading="lazy"></figure>
+          <figure class="about-slide" aria-hidden="true"><div class="about-image-placeholder" role="img" aria-label="Espaço reservado para adicionar uma foto">Espaço para adicionar foto 4</div></figure>
+          <figure class="about-slide" aria-hidden="true"><div class="about-image-placeholder" role="img" aria-label="Espaço reservado para adicionar uma foto">Espaço para adicionar foto 5</div></figure>
         </div>
         <div class="about-controls" role="group" aria-label="Controles das fotos da oficina">
           <button class="about-control" type="button" data-about-step="-1" aria-label="Foto anterior"><svg class="icon"><use href="#i-prev"/></svg></button>
@@ -438,6 +437,8 @@ a { color: inherit; }
             <button class="about-dot" type="button" data-about-slide="0" aria-label="Mostrar fachada" aria-current="true"></button>
             <button class="about-dot" type="button" data-about-slide="1" aria-label="Mostrar elevador" aria-current="false"></button>
             <button class="about-dot" type="button" data-about-slide="2" aria-label="Mostrar área interna" aria-current="false"></button>
+            <button class="about-dot" type="button" data-about-slide="3" aria-label="Mostrar espaço para foto 4" aria-current="false"></button>
+            <button class="about-dot" type="button" data-about-slide="4" aria-label="Mostrar espaço para foto 5" aria-current="false"></button>
           </div>
           <button class="about-control" type="button" data-about-step="1" aria-label="Próxima foto"><svg class="icon"><use href="#i-next"/></svg></button>
         </div>
@@ -445,17 +446,29 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="band" id="equipe">
+  <section class="band" id="atendimento">
     <div class="wrap">
-      <div class="section-head team-head">
-        <p class="label">Equipe Mecânica APM</p>
-        <h2>Nossa Equipe</h2>
-        <p>Profissionais dedicados ao diagnóstico, à manutenção e ao cuidado com cada veículo.</p>
+      <div class="section-head process-head">
+        <p class="label">Atendimento transparente</p>
+        <h2>Como funciona o atendimento</h2>
+        <p>Do primeiro contato ao serviço, você sabe o que está acontecendo com o seu veículo.</p>
       </div>
-      <div class="team-grid">
-        <figure class="team-card"><img src="assets/trabalhador-1.jpg" alt="Imagem fictícia do trabalhador 1" loading="lazy"><figcaption><h3>Trabalhador 1</h3><span>Imagem fictícia da equipe</span></figcaption></figure>
-        <figure class="team-card"><img src="assets/trabalhador-2.jpg" alt="Imagem fictícia do trabalhador 2" loading="lazy"><figcaption><h3>Trabalhador 2</h3><span>Imagem fictícia da equipe</span></figcaption></figure>
-        <figure class="team-card"><img src="assets/trabalhador-3.jpg" alt="Imagem fictícia do trabalhador 3" loading="lazy"><figcaption><h3>Trabalhador 3</h3><span>Imagem fictícia da equipe</span></figcaption></figure>
+      <div class="process-grid">
+        <article class="process-card">
+          <span class="process-number">01</span>
+          <h3>Entendemos o que o veículo precisa</h3>
+          <p>Conte à equipe o que você percebeu. Vamos entender a situação e avaliar o veículo.</p>
+        </article>
+        <article class="process-card">
+          <span class="process-number">02</span>
+          <h3>Explicamos o serviço e o orçamento</h3>
+          <p>Você recebe uma explicação clara do que precisa ser feito e do orçamento antes do serviço.</p>
+        </article>
+        <article class="process-card">
+          <span class="process-number">03</span>
+          <h3>Cuidamos do seu veículo</h3>
+          <p>Com o serviço combinado, a equipe realiza o atendimento e mantém você informado.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -468,14 +481,13 @@ a { color: inherit; }
         <div class="stars" role="img" aria-label="4,7 de 5 estrelas">
           <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
         </div>
-        <span>Média de 108 avaliações de clientes</span>
+        <span>Média de 107 avaliações de clientes</span>
         <a class="score-link" href="https://www.google.com/maps/place?q=place_id:ChIJOzePac5BIpURgvQ7gqPqfms" target="_blank" rel="noopener">Ver avaliações no Google</a>
       </div>
       <div class="quotes">
-        <blockquote class="quote"><p>Muito satisfeito, serviço de qualidade e respeito ao cliente, empresa que trabalha com honestidade.</p><footer>Cliente · 5 de 5 no Google</footer></blockquote>
-        <blockquote class="quote"><p>Fiquei encantada com a organização e limpeza da mecânica!</p><footer>Cliente · avaliação no Google</footer></blockquote>
-        <blockquote class="quote quote-example"><p>Atendimento rápido, explicações claras e serviço concluído com qualidade.</p><footer>Exemplo de avaliação · substituir por texto real</footer></blockquote>
-        <blockquote class="quote quote-example"><p>Equipe organizada, orçamento transparente e veículo entregue no prazo.</p><footer>Exemplo de avaliação · substituir por texto real</footer></blockquote>
+        <blockquote class="quote"><p>Sou cliente da APM a alguns anos. Trabalho impecável. Moro em outro município, mas só levo ali para as revisões.</p><footer>Ana Terezinha de Quadros Costa · 5 estrelas no Google</footer></blockquote>
+        <blockquote class="quote"><p>Excelente, profissionais honestos e justos. Meu carro ficou ótimo. Serei cliente fiel a partir de agora.</p><footer>sis spanemberg · 5 estrelas no Google</footer></blockquote>
+        <blockquote class="quote"><p>Oficina de confiança, sempre que levo meu carro lá, fico satisfeito tanto quanto ao serviço quanto ao atendimento.</p><footer>Paulo Assumpção · 5 estrelas no Google</footer></blockquote>
       </div>
     </div>
   </section>
