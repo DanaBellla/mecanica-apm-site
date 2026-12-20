@@ -72,8 +72,8 @@ a { color: inherit; }
 .btn-wa:hover { filter: brightness(1.1); }
 .btn-light { background: #fff; color: var(--navy); }
 .btn-light:hover { background: #E4EAF7; }
-.btn-ghost { border-color: rgba(255, 255, 255, .4); color: #fff; background: transparent; }
-.btn-ghost:hover { border-color: #fff; }
+.btn-instagram { background: linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 55%, #962fbf 75%, #4f5bd5); color: #fff; }
+.btn-instagram:hover { filter: brightness(1.1); }
 .btn-line { border-color: var(--line); color: var(--ink); background: var(--surface); }
 .btn-line:hover { border-color: var(--blue); color: var(--blue); }
 
@@ -105,13 +105,6 @@ a { color: inherit; }
 .hero h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); }
 .hero-lead { color: var(--on-navy-muted); font-size: 1.15rem; max-width: 36em; margin-top: 1.4rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
-.hero-controls { display: flex; align-items: center; gap: .65rem; padding-bottom: 1.4rem; }
-.hero-control, .hero-dot { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255,255,255,.55); border-radius: 2px; color: #fff; background: rgba(5,12,24,.35); cursor: pointer; }
-.hero-control:hover, .hero-dot:hover { background: rgba(255,255,255,.18); }
-.hero-control .icon { width: 1.1rem; height: 1.1rem; }
-.hero-dots { display: flex; align-items: center; gap: .45rem; margin-inline: .35rem; }
-.hero-dot { width: 9px; height: 9px; min-height: 9px; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); }
-.hero-dot[aria-current="true"] { background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
 .business-info { background: var(--surface); border-bottom: 1px solid var(--line); }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fact { min-width: 0; padding: 1.15rem 1.4rem; display: grid; gap: .25rem; align-content: center; }
@@ -389,17 +382,8 @@ a { color: inherit; }
         <p class="hero-lead">Seu carro em boas mãos: serviços automotivos com transparência, atenção aos detalhes e compromisso com a sua segurança.</p>
         <div class="hero-actions">
           <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
-          <a class="btn btn-ghost" href="https://instagram.com/mecanicaapm/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-insta"/></svg>Instagram</a>
+          <a class="btn btn-instagram" href="https://instagram.com/mecanicaapm/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-insta"/></svg>Instagram</a>
         </div>
-      </div>
-      <div class="hero-controls" role="group" aria-label="Controles das fotos da oficina">
-        <button class="hero-control" type="button" data-slide-step="-1" aria-label="Foto anterior"><svg class="icon"><use href="#i-prev"/></svg></button>
-        <div class="hero-dots" role="group" aria-label="Escolher foto">
-          <button class="hero-dot" type="button" data-slide="0" aria-label="Mostrar foto 1" aria-current="true"></button>
-          <button class="hero-dot" type="button" data-slide="1" aria-label="Mostrar foto 2" aria-current="false"></button>
-          <button class="hero-dot" type="button" data-slide="2" aria-label="Mostrar foto 3" aria-current="false"></button>
-        </div>
-        <button class="hero-control" type="button" data-slide-step="1" aria-label="Próxima foto"><svg class="icon"><use href="#i-next"/></svg></button>
       </div>
     </div>
   </section>
@@ -410,45 +394,6 @@ a { color: inherit; }
       <div class="fact"><span class="label">Telefone</span><b>(48) 3538-1219</b></div>
       <div class="fact"><span class="label">Atendimento</span><b>Seg a sex<br>08h–12h · 13h30–18h</b></div>
       <div class="fact"><span class="label">Avaliação</span><b>4,7 no Google<br>107 avaliações</b></div>
-    </div>
-  </section>
-
-  <section class="band" id="servicos">
-    <div class="wrap">
-      <div class="service-carousel" role="region" aria-label="Carrossel de serviços">
-        <div class="service-copy">
-          <div class="section-head service-head">
-            <h2>Serviços</h2>
-            <p>Realizamos desde revisões periódicas e troca de óleo e do fluido do câmbio automático até serviços de freios, suspensão e reparos especializados em motores e sistemas diesel. Contamos com equipamentos modernos e uma equipe qualificada para identificar o problema na raiz, entregando soluções ágeis e com garantia.</p>
-          </div>
-          <div class="service-controls" role="group" aria-label="Controles do carrossel de serviços">
-            <button class="service-control" type="button" data-service-step="-1" aria-label="Serviço anterior"><svg class="icon"><use href="#i-prev"/></svg></button>
-            <div class="service-dots" role="group" aria-label="Escolher serviço">
-              <button class="service-dot" type="button" data-service-slide="0" aria-label="Mostrar revisão preventiva" aria-current="true"></button>
-              <button class="service-dot" type="button" data-service-slide="1" aria-label="Mostrar troca de óleo e filtros" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="2" aria-label="Mostrar freios" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="3" aria-label="Mostrar troca do fluido do câmbio automático" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="4" aria-label="Mostrar suspensão e direção" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="5" aria-label="Mostrar diagnóstico eletrônico" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="6" aria-label="Mostrar embreagem e correias" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="7" aria-label="Mostrar motores" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="8" aria-label="Mostrar mecânica em geral" aria-current="false"></button>
-            </div>
-            <button class="service-control" type="button" data-service-step="1" aria-label="Próximo serviço"><svg class="icon"><use href="#i-next"/></svg></button>
-          </div>
-        </div>
-        <div class="service-viewport" aria-live="polite">
-          <figure class="service-slide is-active" aria-hidden="false"><img src="assets/revisao preventiva.jpg" alt="Mecânico preenchendo uma lista de revisão preventiva" loading="lazy"><figcaption>Revisão preventiva</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/troca de filtro.jpg" alt="Óleo sendo colocado no motor durante a manutenção" loading="lazy"><figcaption>Troca de óleo e filtros</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/freio.jpg" alt="Disco e pinça do sistema de freios" loading="lazy"><figcaption>Freios</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/cambioautomatico.jpg" alt="Troca do fluido do câmbio automático do veículo" loading="lazy"><figcaption>Troca do fluido do câmbio automático</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/suspensao.jpg" alt="Componentes da suspensão e roda do veículo" loading="lazy"><figcaption>Suspensão e direção</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/diagnostico.jpg" alt="Diagnóstico eletrônico feito com equipamento automotivo" loading="lazy"><figcaption>Diagnóstico eletrônico</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/ambreagem.jpg" alt="Componentes do conjunto de embreagem" loading="lazy"><figcaption>Embreagem e correias</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/motores.jpg" alt="Motor de veículo em manutenção" loading="lazy"><figcaption>Motores</figcaption></figure>
-          <figure class="service-slide" aria-hidden="true"><img src="assets/mecanica geral.jpg" alt="Ferramentas sobre o motor durante um serviço de mecânica geral" loading="lazy"><figcaption>Mecânica em geral</figcaption></figure>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -484,7 +429,47 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="band" id="nossos-servicos">
+  <section class="band" id="servicos">
+    <div class="wrap">
+      <div class="service-carousel" role="region" aria-label="Carrossel de serviços">
+        <div class="service-copy">
+          <div class="section-head service-head">
+            <h2>Serviços</h2>
+            <p>Na Mecânica APM cuidamos de toda a parte mecânica do seu carro, unindo agilidade, transparência e peças de qualidade para garantir a segurança da sua família na estrada.</p>
+            <p>Nossa oficina conta com estrutura moderna para diagnóstico computadorizado via scanner, substituição especializada do fluido do câmbio automático, além de revisões preventivas e manutenção em injeção eletrônica, freios, suspensão e motores.</p>
+          </div>
+          <div class="service-controls" role="group" aria-label="Controles do carrossel de serviços">
+            <button class="service-control" type="button" data-service-step="-1" aria-label="Serviço anterior"><svg class="icon"><use href="#i-prev"/></svg></button>
+            <div class="service-dots" role="group" aria-label="Escolher serviço">
+              <button class="service-dot" type="button" data-service-slide="0" aria-label="Mostrar revisão preventiva" aria-current="true"></button>
+              <button class="service-dot" type="button" data-service-slide="1" aria-label="Mostrar troca de óleo e filtros" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="2" aria-label="Mostrar freios" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="3" aria-label="Mostrar troca do fluido do câmbio automático" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="4" aria-label="Mostrar suspensão e direção" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="5" aria-label="Mostrar diagnóstico eletrônico" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="6" aria-label="Mostrar embreagem e correias" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="7" aria-label="Mostrar motores" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="8" aria-label="Mostrar mecânica em geral" aria-current="false"></button>
+            </div>
+            <button class="service-control" type="button" data-service-step="1" aria-label="Próximo serviço"><svg class="icon"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div class="service-viewport" aria-live="polite">
+          <figure class="service-slide is-active" aria-hidden="false"><img src="assets/revisao preventiva.jpg" alt="Mecânico preenchendo uma lista de revisão preventiva" loading="lazy"><figcaption>Revisão preventiva</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/troca de filtro.jpg" alt="Óleo sendo colocado no motor durante a manutenção" loading="lazy"><figcaption>Troca de óleo e filtros</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/freio.jpg" alt="Disco e pinça do sistema de freios" loading="lazy"><figcaption>Freios</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/cambioautomatico.jpg" alt="Troca do fluido do câmbio automático do veículo" loading="lazy"><figcaption>Troca do fluido do câmbio automático</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/suspensao.jpg" alt="Componentes da suspensão e roda do veículo" loading="lazy"><figcaption>Suspensão e direção</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/diagnostico.jpg" alt="Diagnóstico eletrônico feito com equipamento automotivo" loading="lazy"><figcaption>Diagnóstico eletrônico</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/ambreagem.jpg" alt="Componentes do conjunto de embreagem" loading="lazy"><figcaption>Embreagem e correias</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/motores.jpg" alt="Motor de veículo em manutenção" loading="lazy"><figcaption>Motores</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/mecanica geral.jpg" alt="Ferramentas sobre o motor durante um serviço de mecânica geral" loading="lazy"><figcaption>Mecânica em geral</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="nossos-servicos">
     <div class="wrap">
       <div class="section-head">
         <h2>Nossos serviços</h2>
@@ -505,7 +490,7 @@ a { color: inherit; }
     </div>
   </section>
 
-  <section class="band band-alt" id="avaliacoes">
+  <section class="band" id="avaliacoes">
     <div class="wrap reviews">
       <div class="score">
         <p class="label">Avaliações no Google</p>
@@ -613,16 +598,13 @@ a { color: inherit; }
   pinWhatsapp();
 
   var slides = document.querySelectorAll('.hero-slide');
-  var dots = document.querySelectorAll('.hero-dot');
   var activeSlide = 0;
   function showSlide(index) {
     activeSlide = (index + slides.length) % slides.length;
     for (var i = 0; i < slides.length; i++) {
       slides[i].classList.toggle('is-active', i === activeSlide);
-      dots[i].setAttribute('aria-current', String(i === activeSlide));
     }
   }
-  var carousel = document.querySelector('.hero');
   var rotationTimer = null;
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function stopRotation() {
@@ -635,33 +617,10 @@ a { color: inherit; }
     if (prefersReducedMotion || document.hidden || rotationTimer !== null) return;
     rotationTimer = window.setInterval(function () { showSlide(activeSlide + 1); }, 6500);
   }
-  function restartRotation() {
-    stopRotation();
-    startRotation();
-  }
-  carousel.addEventListener('mouseenter', stopRotation);
-  carousel.addEventListener('mouseleave', startRotation);
-  carousel.addEventListener('focusin', stopRotation);
-  carousel.addEventListener('focusout', function (event) {
-    if (!carousel.contains(event.relatedTarget)) startRotation();
-  });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stopRotation();
     else startRotation();
   });
-  var slideButtons = document.querySelectorAll('[data-slide-step]');
-  for (var j = 0; j < slideButtons.length; j++) {
-    slideButtons[j].addEventListener('click', function () {
-      showSlide(activeSlide + Number(this.getAttribute('data-slide-step')));
-      restartRotation();
-    });
-  }
-  for (var k = 0; k < dots.length; k++) {
-    dots[k].addEventListener('click', function () {
-      showSlide(Number(this.getAttribute('data-slide')));
-      restartRotation();
-    });
-  }
   startRotation();
 
   var serviceSlides = document.querySelectorAll('.service-slide');
