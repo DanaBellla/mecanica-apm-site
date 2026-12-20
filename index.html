@@ -205,9 +205,12 @@ a { color: inherit; }
 .cta { background: var(--navy); color: var(--on-navy); padding-block: 4rem; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.8rem; }
 .cta h2 { max-width: 22ch; }
-.site-footer { background: var(--navy-2); color: var(--on-navy-muted); padding-block: 1.8rem; font-size: .9rem; }
-.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem 2rem; }
+.site-footer { background: var(--navy-2); color: var(--on-navy-muted); padding-block: 1rem; font-size: .9rem; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1.5rem; }
 .foot-row a { color: #fff; }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.developer-credit { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; text-decoration: none; white-space: nowrap; }
+.developer-credit svg { width: 15px; height: 15px; fill: currentColor; }
 
 /* WhatsApp flutuante */
 .wa-fab {
@@ -305,6 +308,8 @@ a { color: inherit; }
     cursor: pointer;
   }
   .about-viewport { min-height: 300px; }
+  .foot-row { flex-direction: column; align-items: flex-start; gap: .65rem; }
+  .foot-links { gap: 1rem; }
   .service-copy { padding: 1.6rem 1.2rem; }
   .service-head p { font-size: 1.08rem; }
   .service-viewport { min-height: 340px; }
@@ -414,7 +419,7 @@ a { color: inherit; }
         <div class="service-copy">
           <div class="section-head service-head">
             <h2>Serviços</h2>
-            <p>Realizamos desde revisões periódicas, troca de óleo, freios e suspensão até reparos especializados em motores e sistemas diesel. Contamos com equipamentos modernos e uma equipe qualificada para identificar o problema na raiz, entregando soluções ágeis e com garantia.</p>
+            <p>Realizamos desde revisões periódicas e troca de óleo e do fluido do câmbio automático até serviços de freios, suspensão e reparos especializados em motores e sistemas diesel. Contamos com equipamentos modernos e uma equipe qualificada para identificar o problema na raiz, entregando soluções ágeis e com garantia.</p>
           </div>
           <div class="service-controls" role="group" aria-label="Controles do carrossel de serviços">
             <button class="service-control" type="button" data-service-step="-1" aria-label="Serviço anterior"><svg class="icon"><use href="#i-prev"/></svg></button>
@@ -422,11 +427,12 @@ a { color: inherit; }
               <button class="service-dot" type="button" data-service-slide="0" aria-label="Mostrar revisão preventiva" aria-current="true"></button>
               <button class="service-dot" type="button" data-service-slide="1" aria-label="Mostrar troca de óleo e filtros" aria-current="false"></button>
               <button class="service-dot" type="button" data-service-slide="2" aria-label="Mostrar freios" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="3" aria-label="Mostrar suspensão e direção" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="4" aria-label="Mostrar diagnóstico eletrônico" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="5" aria-label="Mostrar embreagem e correias" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="6" aria-label="Mostrar motores" aria-current="false"></button>
-              <button class="service-dot" type="button" data-service-slide="7" aria-label="Mostrar mecânica em geral" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="3" aria-label="Mostrar troca do fluido do câmbio automático" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="4" aria-label="Mostrar suspensão e direção" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="5" aria-label="Mostrar diagnóstico eletrônico" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="6" aria-label="Mostrar embreagem e correias" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="7" aria-label="Mostrar motores" aria-current="false"></button>
+              <button class="service-dot" type="button" data-service-slide="8" aria-label="Mostrar mecânica em geral" aria-current="false"></button>
             </div>
             <button class="service-control" type="button" data-service-step="1" aria-label="Próximo serviço"><svg class="icon"><use href="#i-next"/></svg></button>
           </div>
@@ -435,6 +441,7 @@ a { color: inherit; }
           <figure class="service-slide is-active" aria-hidden="false"><img src="assets/revisao preventiva.jpg" alt="Mecânico preenchendo uma lista de revisão preventiva" loading="lazy"><figcaption>Revisão preventiva</figcaption></figure>
           <figure class="service-slide" aria-hidden="true"><img src="assets/troca de filtro.jpg" alt="Óleo sendo colocado no motor durante a manutenção" loading="lazy"><figcaption>Troca de óleo e filtros</figcaption></figure>
           <figure class="service-slide" aria-hidden="true"><img src="assets/freio.jpg" alt="Disco e pinça do sistema de freios" loading="lazy"><figcaption>Freios</figcaption></figure>
+          <figure class="service-slide" aria-hidden="true"><img src="assets/cambioautomatico.jpg" alt="Troca do fluido do câmbio automático do veículo" loading="lazy"><figcaption>Troca do fluido do câmbio automático</figcaption></figure>
           <figure class="service-slide" aria-hidden="true"><img src="assets/suspensao.jpg" alt="Componentes da suspensão e roda do veículo" loading="lazy"><figcaption>Suspensão e direção</figcaption></figure>
           <figure class="service-slide" aria-hidden="true"><img src="assets/diagnostico.jpg" alt="Diagnóstico eletrônico feito com equipamento automotivo" loading="lazy"><figcaption>Diagnóstico eletrônico</figcaption></figure>
           <figure class="service-slide" aria-hidden="true"><img src="assets/ambreagem.jpg" alt="Componentes do conjunto de embreagem" loading="lazy"><figcaption>Embreagem e correias</figcaption></figure>
@@ -561,7 +568,14 @@ a { color: inherit; }
 <footer class="site-footer">
   <div class="wrap foot-row">
     <span>© 2026 Mecânica APM · R. dos Corais, 916 · Bella Torres, Passo de Torres · SC</span>
-    <a href="https://instagram.com/mecanicaapm/" target="_blank" rel="noopener">@mecanicaapm</a>
+    <div class="foot-links">
+      <a href="https://instagram.com/mecanicaapm/" target="_blank" rel="noopener">@mecanicaapm</a>
+      <a class="developer-credit" href="https://github.com/DanaBellla" target="_blank" rel="noopener" aria-label="GitHub de DanaBellla">
+        Site desenvolvido por
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23C5.69 21.61 4.98 19.47 4.98 19.47c-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .3Z"/></svg>
+        DanaBellla
+      </a>
+    </div>
   </div>
 </footer>
 
